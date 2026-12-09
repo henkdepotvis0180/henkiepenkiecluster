@@ -422,7 +422,7 @@ fi
 cc_note 'Ubuntu/Debian-afhankelijkheden installeren'
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y --no-install-recommends git build-essential python3 iproute2 curl nftables systemd dialog ca-certificates
+apt-get install -y --no-install-recommends passwd git build-essential python3 iproute2 curl nftables systemd dialog ca-certificates
 firewall_table_exists=0
 if nft list table inet computecluster >/dev/null 2>&1; then firewall_table_exists=1; fi
 if (( firewall_table_exists == 1 )) && [[ ! -f "$STATE_DIR/firewall.nft" ]]; then
@@ -467,7 +467,7 @@ if [[ "$transport" == 'nic2' ]]; then install -d -m 0755 /etc/systemd/network; f
 cc_backup_managed_file /usr/local/bin/clusterctl clusterctl-bin
 install -m 0755 "$SCRIPT_DIR/clusterctl.sh" /usr/local/bin/clusterctl
 if ! id -u computecluster >/dev/null 2>&1; then
-  useradd --system --home-dir /var/lib/computecluster --create-home --shell /usr/sbin/nologin computecluster
+  /usr/sbin/useradd --system --home-dir /var/lib/computecluster --create-home --shell /usr/sbin/nologin computecluster
 fi
 install -d -o computecluster -g computecluster -m 0750 /var/lib/computecluster
 
