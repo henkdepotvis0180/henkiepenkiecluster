@@ -551,7 +551,7 @@ if [[ "$transport" == 'nic2' ]]; then
   sleep 2
   ip -4 addr show dev "$p2p_if" | grep -Fq "$p2p_ip/" || cc_fail "P2P-adres $p2p_cidr is niet op $p2p_if verschenen."
 else
-  ip -4 addr show dev tailscale0 | awk -v wanted="$p2p_ip/32" '$4 == wanted {found=1} END {exit !found}' || cc_fail "Tailscale-IP $p2p_ip ontbreekt op tailscale0."
+  ip -4 -o addr show dev tailscale0 | awk -v wanted="$p2p_ip/32" '$4 == wanted {found=1} END {exit !found}' || cc_fail "Tailscale-IP $p2p_ip ontbreekt op tailscale0."
 fi
 
 systemctl enable --now computecluster-firewall.service
