@@ -131,7 +131,7 @@ copy_tools_to_worker() {
 
 remote_install_worker() {
   local target="$1" node_id="$2" name="$3" root_ip="$4" remote_command
-  remote_command="if [ \"\$(id -u)\" -eq 0 ]; then bash \"\$HOME/computecluster-tools/install.sh\" --role worker --transport tailscale --node-id $node_id --node-name $name --root-ip $root_ip; else sudo bash \"\$HOME/computecluster-tools/install.sh\" --role worker --transport tailscale --node-id $node_id --node-name $name --root-ip $root_ip; fi"
+  remote_command="install_script=\"\$HOME/computecluster-tools/install.sh\"; if [ \"\$(id -u)\" -eq 0 ]; then bash \"\$install_script\" --role worker --transport tailscale --node-id $node_id --node-name $name --root-ip $root_ip; elif command -v sudo >/dev/null 2>&1 && sudo -v; then sudo bash \"\$install_script\" --role worker --transport tailscale --node-id $node_id --node-name $name --root-ip $root_ip; elif command -v su >/dev/null 2>&1; then su -c \"bash '\$install_script' --role worker --transport tailscale --node-id $node_id --node-name $name --root-ip $root_ip\" root; else printf 'FOUT: voer de installatie uit als root, of zorg voor sudo of su.\\n' >&2; exit 127; fi"
   ssh -tt -o ServerAliveInterval=30 -o ServerAliveCountMax=30 "$target" "$remote_command" || die "installatie op $target is mislukt."
 }
 

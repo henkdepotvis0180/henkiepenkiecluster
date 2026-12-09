@@ -21,7 +21,7 @@ cd /root/computecluster-tools
 bash deploy-from-root.sh initial4
 ```
 
-Het script maakt de SSH-doelen automatisch aan volgens het patroon `clusterNNN@clusterNNN`, bijvoorbeeld `cluster002@cluster002`. Druk op Enter om die standaard te gebruiken. Als de machinenaam niet via DNS werkt, gebruik dan `cluster002@<Tailscale-IP>`. Je kunt de SSH-doelen aanpassen als de gebruikersnaam of hostnaam afwijkt. Vul je SSH- en eventuele sudo-wachtwoorden zelf in wanneer daarom wordt gevraagd; ze worden niet opgeslagen.
+Het script maakt de SSH-doelen automatisch aan volgens het patroon `clusterNNN@clusterNNN`, bijvoorbeeld `cluster002@cluster002`. Druk op Enter om die standaard te gebruiken. Als de machinenaam niet via DNS werkt, gebruik dan `cluster002@<Tailscale-IP>`. Je kunt de SSH-doelen aanpassen als de gebruikersnaam of hostnaam afwijkt. De gebruiker moet `sudo` kunnen gebruiken, of op de worker moet `su` beschikbaar zijn zodat je daar het rootwachtwoord kunt invoeren. Vul SSH-, sudo- en eventuele rootwachtwoorden zelf in; ze worden niet opgeslagen.
 
 Controleer de getoonde hostnamen en Tailscale-adressen. Typ pas `START` als de lijst klopt. Het script installeert cluster001, kopieert de benodigde tools via SSH naar de workers en installeert die daar.
 
