@@ -1,0 +1,23 @@
+[Unit]
+Description=Distributed Llama worker for ComputeCluster
+Wants=network-online.target @NETWORK_SERVICE@
+Requires=computecluster-firewall.service
+After=network-online.target @NETWORK_SERVICE@ computecluster-firewall.service
+PartOf=computecluster-firewall.service
+
+[Service]
+Type=simple
+User=computecluster
+Group=computecluster
+WorkingDirectory=/opt/computecluster/distributed-llama
+ExecStart=/opt/computecluster/distributed-llama/dllama worker --host @P2P_IP@ --port @WORKER_PORT@ --nthreads @THREADS@
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/computecluster
+
+[Install]
+WantedBy=multi-user.target

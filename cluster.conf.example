@@ -1,0 +1,11 @@
+schema_version=1
+subnet=10.10.10.0/24
+worker_port=9999
+api_port=9998
+health_port=9997
+model=qwen3_1.7b_q40
+model_path=/var/lib/computecluster/models/qwen3_1.7b_q40/dllama_model_qwen3_1.7b_q40.m
+tokenizer_path=/var/lib/computecluster/models/qwen3_1.7b_q40/dllama_tokenizer_qwen3_1.7b_q40.t
+buffer_float_type=q80
+max_seq_len=4096
+max_nodes=8

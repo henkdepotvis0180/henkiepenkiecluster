@@ -1,0 +1,12 @@
+[Match]
+Name=@P2P_IF@
+
+[Link]
+RequiredForOnline=no
+
+[Network]
+Address=@P2P_CIDR@
+DHCP=no
+LinkLocalAddressing=no
+IPv6AcceptRA=no
+ConfigureWithoutCarrier=yes

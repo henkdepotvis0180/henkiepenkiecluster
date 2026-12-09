@@ -1,0 +1,15 @@
+destroy table inet computecluster
+
+table inet computecluster {
+  chain input {
+    type filter hook input priority -5; policy accept;
+
+    iifname != "lo" iifname != "@P2P_IF@" tcp dport { 9997, 9998, 9999 } drop
+    iifname "@P2P_IF@" ip daddr @P2P_IP@ ip saddr 100.64.0.0/10 tcp dport 9999 accept
+    iifname "@P2P_IF@" ip daddr @P2P_IP@ tcp dport 9999 drop
+    iifname "@P2P_IF@" ip daddr @P2P_IP@ ip saddr 100.64.0.0/10 tcp dport 9998 accept
+    iifname "@P2P_IF@" ip daddr @P2P_IP@ tcp dport 9998 drop
+    iifname "@P2P_IF@" ip daddr @P2P_IP@ ip saddr @ROOT_IP@ tcp dport 9997 accept
+    iifname "@P2P_IF@" ip daddr @P2P_IP@ tcp dport 9997 drop
+  }
+}

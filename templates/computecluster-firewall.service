@@ -1,0 +1,16 @@
+[Unit]
+Description=ComputeCluster scoped cluster firewall rules
+After=network-pre.target nftables.service
+Before=computecluster-worker.service
+PartOf=nftables.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/computecluster-firewall-load
+ExecReload=/usr/local/sbin/computecluster-firewall-load
+ExecStop=/usr/sbin/nft destroy table inet computecluster
+
+[Install]
+WantedBy=multi-user.target

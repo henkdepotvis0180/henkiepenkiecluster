@@ -1,0 +1,21 @@
+[Unit]
+Description=ComputeCluster worker readiness endpoint
+Wants=network-online.target @NETWORK_SERVICE@
+Requires=computecluster-firewall.service
+After=network-online.target @NETWORK_SERVICE@ computecluster-firewall.service
+PartOf=computecluster-firewall.service
+
+[Service]
+Type=simple
+User=computecluster
+Group=computecluster
+ExecStart=/usr/bin/python3 /opt/computecluster/health_server.py --host @P2P_IP@ --worker-port @WORKER_PORT@ --port @HEALTH_PORT@
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

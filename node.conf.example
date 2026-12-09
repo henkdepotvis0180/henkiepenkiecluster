@@ -1,0 +1,13 @@
+schema_version=1
+transport=nic2
+role=root
+node_id=1
+node_name=root
+p2p_if=enp2s0
+p2p_ip=10.10.10.1
+p2p_cidr=10.10.10.1/24
+root_ip=10.10.10.1
+subnet=10.10.10.0/24
+threads=6
+worker_port=9999
+api_port=9998

@@ -1,0 +1,15 @@
+# Runtime configuration and inventory
+cluster.conf
+node.conf
+nodes.tsv
+*.local
+*.log
+
+# Installer media and generated bundles
+dist/
+usb/
+*.iso
+*.tar.gz
+
+# Local agent notes
+.superpowers/
