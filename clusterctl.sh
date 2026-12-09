@@ -2,6 +2,10 @@
 
 # ComputeCluster control tool. Safe to source for the pure inventory helpers.
 
+# Non-login SSH shells may omit the system administration directories.
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${PATH:+:$PATH}"
+export PATH
+
 CC_DEFAULT_STATE_DIR="${COMPUTECLUSTER_STATE_DIR:-/etc/computecluster}"
 CC_DEFAULT_RUNTIME_DIR="${COMPUTECLUSTER_RUNTIME_DIR:-/opt/computecluster/distributed-llama}"
 CC_DEFAULT_DATA_DIR="${COMPUTECLUSTER_DATA_DIR:-/var/lib/computecluster/models}"
