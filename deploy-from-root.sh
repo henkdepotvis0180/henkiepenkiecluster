@@ -55,7 +55,7 @@ fi
 declare -a worker_ids worker_names worker_targets worker_ips
 for ((node_id=worker_start; node_id<=worker_end; node_id++)); do
   default_name="$(printf 'cluster%03d' "$node_id")"
-  default_target="root@$default_name"
+  default_target="$default_name@$default_name"
   read -r -p "SSH-doel voor worker $node_id [$default_target]: " target
   target="${target:-$default_target}"
   [[ "$target" =~ ^[A-Za-z0-9_][A-Za-z0-9_.@:-]{0,254}$ ]] || die "ongeldig SSH-doel: $target"
