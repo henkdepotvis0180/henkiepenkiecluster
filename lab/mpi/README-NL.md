@@ -38,13 +38,13 @@ Voor een langere meting met één proces per machine:
 cluster-mpi-test --steps 1000000000
 ```
 
-Voor een test met alle gemeten CPU-slots van alle machines:
+Voor een test met alle gedetecteerde logische CPU-threads van alle machines:
 
 ```bash
 cluster-mpi-test --all-cores --steps 1000000000
 ```
 
-`--all-cores` gebruikt alle CPU-slots en kan de actieve Distributed Llama-workers merkbaar vertragen. Voor een kleiner aantal processen per machine kan bijvoorbeeld `cluster-mpi-test --ranks-per-node 2 --steps 500000000` worden gebruikt.
+`--all-cores` bindt iedere MPI-rank aan een hardwarethread. Dat voorkomt dat een machine met SMT/Hyper-Threading meer ranks per fysieke core krijgt dan verwacht. De test kan de actieve Distributed Llama-workers merkbaar vertragen. Voor een kleiner aantal processen per machine kan bijvoorbeeld `cluster-mpi-test --ranks-per-node 2 --steps 500000000` worden gebruikt.
 
 Een MPI-run wordt na 10 minuten automatisch gestopt. Voor langere berekeningen kan de limiet tijdelijk worden verhoogd, bijvoorbeeld met `COMPUTECLUSTER_MPI_TIMEOUT=1800 cluster-mpi-test --steps 5000000000`.
 
