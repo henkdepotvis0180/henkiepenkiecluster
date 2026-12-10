@@ -70,7 +70,7 @@ cluster-mpi-test
 cluster-mpi-test --all-cores --steps 1000000000
 ```
 
-De tweede opdracht gebruikt alle CPU-slots en kan de actieve Distributed Llama-workers vertragen. Na het toevoegen van een worker aan de actieve ComputeCluster-inventaris voer je `bash lab/mpi/setup.sh` opnieuw uit om de MPI-hostlijst bij te werken. Zie [lab/mpi/README-NL.md](lab/mpi/README-NL.md) voor details.
+De tweede opdracht gebruikt alle gedetecteerde logische CPU-threads en kan de actieve Distributed Llama-workers vertragen. Na het toevoegen van een worker aan de actieve ComputeCluster-inventaris voer je `bash lab/mpi/setup.sh` opnieuw uit om de MPI-hostlijst bij te werken. Zie [lab/mpi/README-NL.md](lab/mpi/README-NL.md) voor details.
 
 ## Nieuwe versie ophalen
 
