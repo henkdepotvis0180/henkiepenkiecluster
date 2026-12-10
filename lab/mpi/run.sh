@@ -11,13 +11,14 @@ MPI_BIN="$INSTALL_DIR/mpi-pi"
 STEPS=100000000
 MODE=one-per-node
 RANKS_PER_NODE=1
+BIND_TO=core
 
 usage() {
   cat <<'EOF'
 Gebruik: cluster-mpi-test [--steps AANTAL] [--all-cores | --ranks-per-node AANTAL]
 
 Standaard draait één MPI-proces op elke actieve machine.
-  --all-cores                 gebruik alle CPU-slots in het hostbestand
+  --all-cores                 gebruik alle logische CPU-threads uit het hostbestand
   --ranks-per-node AANTAL     gebruik hetzelfde aantal processen per machine
   --steps AANTAL              totaal aantal pi-integratiestappen (standaard 100000000)
   -h, --help                  toon deze hulp
@@ -77,7 +78,11 @@ fi
 
 case "$MODE" in
   one-per-node) PROCESS_COUNT="$HOST_COUNT"; MAP_BY='ppr:1:node' ;;
-  all-cores) PROCESS_COUNT="$TOTAL_SLOTS"; MAP_BY='core' ;;
+  all-cores)
+    PROCESS_COUNT="$TOTAL_SLOTS"
+    MAP_BY='hwthread:hwtcpus'
+    BIND_TO=hwthread
+    ;;
   per-node) PROCESS_COUNT="$(( HOST_COUNT * RANKS_PER_NODE ))"; MAP_BY="ppr:${RANKS_PER_NODE}:node" ;;
 esac
 
@@ -91,7 +96,7 @@ timeout --signal=INT --kill-after=15 "${COMPUTECLUSTER_MPI_TIMEOUT:-600}" \
   --hostfile "$HOSTFILE" \
   --np "$PROCESS_COUNT" \
   --map-by "$MAP_BY" \
-  --bind-to core \
+  --bind-to "$BIND_TO" \
   --mca btl_tcp_if_include tailscale0 \
   --prtemca oob_tcp_if_include tailscale0 \
   --prtemca plm ssh \
