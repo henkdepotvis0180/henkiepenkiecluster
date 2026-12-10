@@ -98,6 +98,7 @@ timeout --signal=INT --kill-after=15 "${COMPUTECLUSTER_MPI_TIMEOUT:-600}" \
   --map-by "$MAP_BY" \
   --bind-to "$BIND_TO" \
   --mca btl_tcp_if_include tailscale0 \
+  --mca btl_tcp_disable_family 6 \
   --prtemca oob_tcp_if_include tailscale0 \
   --prtemca plm ssh \
   --prtemca plm_ssh_no_tree_spawn 1 \
