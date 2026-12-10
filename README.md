@@ -53,6 +53,25 @@ clusterctl infer --prompt "Leg kort uit wat een CPU-cluster doet." --steps 32
 
 De huidige Distributed Llama-configuratie verdeelt één model over maximaal acht machines. Zestien machines worden met deze runtime en modelconfiguratie niet ondersteund.
 
+## SSH-sleutels en MPI-rekentest
+
+Voor een losse rekentest die berekeningen over de actieve machines verdeelt, voer je op cluster001 uit:
+
+```bash
+cd /root/computecluster-tools
+git pull --ff-only
+bash lab/mpi/setup.sh
+```
+
+Typ `START` na controle van de node-lijst. Het script maakt een aparte SSH-sleutel op cluster001, installeert de publieke sleutel op workers en installeert Open MPI. Je voert SSH- en eventuele rootwachtwoorden zelf in; ze worden niet opgeslagen. De private SSH-sleutel wordt niet naar workers gekopieerd. De standaardrekentest gebruikt één proces per actieve machine en rapporteert de berekende pi-waarde en de hostname van iedere rank:
+
+```bash
+cluster-mpi-test
+cluster-mpi-test --all-cores --steps 1000000000
+```
+
+De tweede opdracht gebruikt alle CPU-slots en kan de actieve Distributed Llama-workers vertragen. Na het toevoegen van een worker aan de actieve ComputeCluster-inventaris voer je `bash lab/mpi/setup.sh` opnieuw uit om de MPI-hostlijst bij te werken. Zie [lab/mpi/README-NL.md](lab/mpi/README-NL.md) voor details.
+
 ## Nieuwe versie ophalen
 
 Als je later de scripts uit GitHub wilt vernieuwen, voer dan op cluster001 uit:
