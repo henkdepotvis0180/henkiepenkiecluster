@@ -223,6 +223,7 @@ cc_uninstall() {
   cc_restore_managed_file /etc/systemd/system/computecluster-worker.service worker-service
   cc_restore_managed_file /etc/systemd/system/computecluster-health.service health-service
   cc_restore_managed_file /etc/systemd/system/computecluster-firewall.service firewall-service
+  cc_restore_managed_file "$APP_DIR/health_server.py" health-server
   cc_restore_managed_file "$FIREWALL_LOADER" firewall-loader
 
   if [[ "$transport" == 'nic2' ]]; then
@@ -248,6 +249,7 @@ cc_uninstall() {
   cc_verify_managed_file /etc/systemd/system/computecluster-firewall.service firewall-service
   cc_verify_managed_file /etc/systemd/system/computecluster-worker.service worker-service
   cc_verify_managed_file /etc/systemd/system/computecluster-health.service health-service
+  cc_verify_managed_file "$APP_DIR/health_server.py" health-server
   cc_verify_managed_file "$FIREWALL_LOADER" firewall-loader
   if [[ "$transport" == 'nic2' ]]; then
     if ip -4 -o addr show dev "$p2p_if" 2>/dev/null | awk -v wanted="$p2p_ip/24" '$4 == wanted {found=1} END {exit !found}'; then
@@ -293,6 +295,7 @@ while (( $# > 0 )); do
 done
 
 if (( uninstall == 1 )); then cc_uninstall; exit 0; fi
+[[ -f "$SCRIPT_DIR/health_server.py" ]] || cc_fail 'health_server.py ontbreekt naast install.sh; de readiness-service kan niet worden geïnstalleerd.'
 [[ "$role" == 'root' || "$role" == 'worker' ]] || { cc_usage; cc_fail '--role moet root of worker zijn.'; }
 [[ "$node_id" =~ ^[0-9]{1,3}$ ]] || cc_fail 'node-ID moet een getal van 1 t/m 254 zijn.'
 (( 10#$node_id >= 1 && 10#$node_id <= 254 )) || cc_fail 'node-ID moet tussen 1 en 254 liggen.'
@@ -530,6 +533,8 @@ cc_backup_managed_file "$FIREWALL_LOADER" firewall-loader
 install -m 0755 "$SCRIPT_DIR/templates/computecluster-firewall-load.sh" "$FIREWALL_LOADER"
 
 if [[ "$role" == 'worker' ]]; then
+  cc_backup_managed_file "$APP_DIR/health_server.py" health-server
+  install -m 0644 "$SCRIPT_DIR/health_server.py" "$APP_DIR/health_server.py"
   cc_record_unit_state computecluster-worker.service worker-service
   cc_backup_managed_file /etc/systemd/system/computecluster-worker.service worker-service
   sed -e "s|@P2P_IP@|$p2p_ip|g" -e "s|@WORKER_PORT@|$WORKER_PORT|g" -e "s|@THREADS@|$threads|g" -e "s|@NETWORK_SERVICE@|$network_service|g" "$SCRIPT_DIR/templates/computecluster-worker.service" > /etc/systemd/system/computecluster-worker.service
