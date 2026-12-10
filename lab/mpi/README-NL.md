@@ -62,4 +62,4 @@ De bestaande SSH-sleutels en gebruikerskeuzes blijven behouden. Het script insta
 
 ## Netwerkgedrag
 
-De MPI-launcher gebruikt SSH alleen vanaf cluster001. Tree launching staat uit, zodat workers elkaars private SSH-sleutels niet nodig hebben. MPI-data en runtime-besturing zijn beperkt tot de bestaande Tailscale-interface. De setup verandert geen firewallregels. Een afzonderlijke UFW- of netwerkfirewall die verkeer tussen Tailscale-nodes blokkeert kan MPI-verkeer nog tegenhouden.
+De MPI-launcher gebruikt SSH alleen vanaf cluster001. Tree launching staat uit, zodat workers elkaars private SSH-sleutels niet nodig hebben. MPI-data loopt over IPv4 op de bestaande Tailscale-interface; dit verandert de IPv6-configuratie van Debian of Tailscale zelf niet. De setup verandert geen firewallregels. Een afzonderlijke UFW- of netwerkfirewall die verkeer tussen Tailscale-nodes blokkeert kan MPI-verkeer nog tegenhouden.
