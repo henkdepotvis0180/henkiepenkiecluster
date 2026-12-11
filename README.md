@@ -82,3 +82,8 @@ git pull --ff-only
 ```
 
 Daarna kun je de bijgewerkte uitrolscripts gebruiken. De repository bevat scripts en voorbeeldconfiguraties; machineconfiguraties, Tailscale-adressen, wachtwoorden en modelbestanden horen op de machines zelf.
+
+## Slurm-taakplanner
+
+Slurm voegt een wachtrij en CPU-/geheugenreserveringen toe voor de actieve Debian/Tailscale-nodes. Parallelle programma's zoals MPI moeten zelf de samenwerking tussen machines verzorgen. Voer na de bestaande MPI-setup `bash lab/slurm/setup.sh` uit als root op `cluster001`. Zie [lab/slurm/README-NL.md](lab/slurm/README-NL.md) voor installatie, de MPI-rekentest via Slurm en het modulair toevoegen van workers.
+
