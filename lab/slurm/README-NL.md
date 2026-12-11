@@ -74,6 +74,8 @@ cluster-slurm-mpi-test --ranks-per-node 2 --steps 500000000
 
 De eerste opdracht gebruikt één rank per node. `--all-cores` gebruikt één rank per Slurm-CPU-thread en verdeelt de ranks volgens de CPU-aantallen per node. De uitvoer toont de MPI-ranks per hostname, `PI_RESULT`, het aantal iteraties, het aantal ranks en de rekentijd. Slurm start dit programma als `clusterjob`, nooit als root.
 
+De MPI-communicatie van deze Slurm-test is expliciet aan `tailscale0` gebonden.
+
 ## Extra machines koppelen
 
 Voeg de worker eerst toe aan ComputeCluster en controleer de Llama-health. Werk daarna de MPI-SSH-alias en Slurm-node-inventaris bij:
