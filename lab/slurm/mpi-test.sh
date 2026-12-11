@@ -126,11 +126,14 @@ TASK_HOSTLIST="$(IFS=,; printf '%s' "${TASK_HOSTS[*]}")"
 printf '\nSlurm/MPI-rekentest: %s machines, %s processen, %s iteraties, PMIx=%s\n' \
   "${#NODE_NAMES[@]}" "$PROCESS_COUNT" "$STEPS" "$MPI_TYPE"
 printf 'Slurm verdeelt en reserveert de CPU-resources; taakverdeling: %s\n' "$MODE"
+printf 'Open MPI-verkeer gebruikt tailscale0.\n'
 printf 'Llama-worker-services kunnen de CPU-belasting beïnvloeden; stop ze eerst als je alleen de rekentest wilt meten.\n\n'
 
 set +e
 timeout --signal=INT --kill-after=15 "${COMPUTECLUSTER_SLURM_TIMEOUT:-600}" \
   runuser -u "$JOB_USER" -- env HOME=/home/clusterjob USER=clusterjob LOGNAME=clusterjob \
+  OMPI_MCA_btl_tcp_if_include=tailscale0 OMPI_MCA_btl_tcp_disable_family=6 \
+  PRTE_MCA_oob_tcp_if_include=tailscale0 \
   /usr/bin/srun --partition=compute --mpi="$MPI_TYPE" --nodes="${#NODE_NAMES[@]}" \
   --ntasks="$PROCESS_COUNT" --nodelist="$TASK_HOSTLIST" --distribution=arbitrary \
   --cpu-bind=threads --time=00:10:00 "$MPI_BIN" "$STEPS"
