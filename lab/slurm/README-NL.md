@@ -45,7 +45,7 @@ Vervang `4` door het aantal actieve nodes als je cluster groter is.
 Terwijl de drie Llama-workers draaien kun je de test laten lopen, maar ze kunnen de CPU-belasting beïnvloeden. Voor een zuivere meting kun je de Llama-workers tijdelijk stoppen vanuit de root-shell op cluster001. Met de bestaande SSH-aliases vraagt elke worker om het rootwachtwoord:
 
 ```bash
-for id in 2 3 4; do
+for id in $(awk -F '\t' '$4 == "active" && $1 + 0 > 1 {print $1}' /etc/computecluster/active.tsv); do
   ssh -tt "ccmpi-$id" 'su -c "systemctl stop computecluster-worker.service" root'
 done
 ```
@@ -53,7 +53,7 @@ done
 Start ze na de test weer:
 
 ```bash
-for id in 2 3 4; do
+for id in $(awk -F '\t' '$4 == "active" && $1 + 0 > 1 {print $1}' /etc/computecluster/active.tsv); do
   ssh -tt "ccmpi-$id" 'su -c "systemctl start computecluster-worker.service" root'
 done
 ```
