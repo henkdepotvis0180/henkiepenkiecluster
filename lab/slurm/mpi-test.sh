@@ -134,7 +134,7 @@ timeout --signal=INT --kill-after=15 "${COMPUTECLUSTER_SLURM_TIMEOUT:-600}" \
   runuser -u "$JOB_USER" -- env HOME=/home/clusterjob USER=clusterjob LOGNAME=clusterjob \
   OMPI_MCA_btl_tcp_if_include=tailscale0 OMPI_MCA_btl_tcp_disable_family=6 \
   PRTE_MCA_oob_tcp_if_include=tailscale0 \
-  /usr/bin/srun --partition=compute --mpi="$MPI_TYPE" --nodes="${#NODE_NAMES[@]}" \
+  /usr/bin/srun --partition=compute --mpi="$MPI_TYPE" \
   --ntasks="$PROCESS_COUNT" --nodelist="$TASK_HOSTLIST" --distribution=arbitrary \
   --cpu-bind=threads --time=00:10:00 "$MPI_BIN" "$STEPS"
 status=$?
