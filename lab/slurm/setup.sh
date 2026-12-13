@@ -88,7 +88,8 @@ while IFS=$'\t' read -r id name ip_addr state extra || [[ -n "${id:-}${name:-}${
   fi
   valid_tailscale_ipv4 "$ip_addr" || die "node $name heeft geen geldig Tailscale-IPv4-adres: $ip_addr"
   alias="ccmpi-$id"
-  ssh -o BatchMode=yes "$alias" 'true' >/dev/null 2>&1 || die "SSH-alias $alias ontbreekt of werkt niet; voer eerst bash lab/mpi/setup.sh uit."
+  # This loop reads active.tsv from stdin; keep the SSH probe from consuming later rows.
+  ssh -n -o BatchMode=yes "$alias" 'true' >/dev/null 2>&1 || die "SSH-alias $alias ontbreekt of werkt niet; voer eerst bash lab/mpi/setup.sh uit."
   info="$(ssh -o BatchMode=yes "$alias" 'bash -s' <<'REMOTE_INFO'
 set -eu
 . /etc/os-release
